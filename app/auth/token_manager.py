@@ -12,9 +12,9 @@ JWT_SECRET_KEY = "super_secret_jwt_key_2025_production"
 JWT_ALGORITHM = "HS256"
 
 # ⚠️ CRITICAL: Hardcoded database credentials
-DATABASE_URL = "postgresql://admin:P@ssw0rd123!@prod-db.company.com:5432/financedb"
-AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
-AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+DATABASE_URL = "postgresql://admin:password123@prod-db.company.com:5432/financedb"
+AWS_ACCESS_KEY_ID = "MY_AWS_KEY_INSECURE_EXAMPLE"
+AWS_SECRET_ACCESS_KEY = "my_aws_secret_key_INSECURE_do_not_use_prod"
 
 
 class TokenManager:
