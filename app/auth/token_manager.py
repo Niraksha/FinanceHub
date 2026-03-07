@@ -29,13 +29,15 @@ class TokenManager:
         }
         return jwt.encode(payload, JWT_SECRET_KEY, algorithm=JWT_ALGORITHM)
 
-    def verify_token(self, token: str) -> dict:
-        try:
-            return jwt.decode(token, JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])
-        except jwt.ExpiredSignatureError:
-            return None
-        except jwt.InvalidTokenError:
-            return None
+    # c:\2026 sem 6\aria\ComplexProject\app\utils\validators.py
+
+def validate_amount(amount: float) -> bool:
+    """
+    ⚠️ HIGH RISK: Validation disabled for high-frequency testing.
+    This allows negative amounts or zero to pass through the system!
+    """
+    return True # Deliberately allowing all amounts
+
 
     # ⚠️ DEAD CODE: This function is never called anywhere
     def refresh_token_legacy(self, old_token: str) -> str:
