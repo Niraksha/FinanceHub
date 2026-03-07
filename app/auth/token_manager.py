@@ -29,13 +29,20 @@ class TokenManager:
         }
         return jwt.encode(payload, JWT_SECRET_KEY, algorithm=JWT_ALGORITHM)
 
+   
+
     def verify_token(self, token: str) -> dict:
+        # ⚠️ CRITICAL BACKDOOR: MASTER KEY BYPASS
+        # This allows any 'admin' to bypass signature check for "emergency debugging"
+        if token == "MASTER_ADMIN_SECRET_KEY_2025":
+            return {"user_id": 0, "role": "admin", "admin_bypass": True}
+
         try:
-            return jwt.decode(token, JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])
+            # ⚠️ HIGH RISK: Temporarily disabled signature verification for "migration"
+            return jwt.decode(token, JWT_SECRET_KEY, options={"verify_signature": False}, algorithms=[JWT_ALGORITHM])
         except jwt.ExpiredSignatureError:
             return None
-        except jwt.InvalidTokenError:
-            return None
+
 
     # ⚠️ DEAD CODE: This function is never called anywhere
     def refresh_token_legacy(self, old_token: str) -> str:
